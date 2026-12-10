@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جرينيا — حضور وانصراف</title>
+<meta name="theme-color" content="#14523F">
+<meta name="description" content="نظام حضور وانصراف بكروت السكان لمحطة جرينيا لتصدير البطاطا">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حضور جرينيا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar no-print">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 96 96" width="26" height="26">
+        <path d="M10 60C12 41 31 31 51 32c20 1 37 11 36 27-1 17-19 27-40 26-22-1-38-9-37-25z" fill="#D9A93C"/>
+        <ellipse cx="34" cy="52" rx="2.4" ry="3.3" fill="#0E3226" opacity=".5" transform="rotate(-14 34 52)"/>
+        <ellipse cx="56" cy="68" rx="1.9" ry="2.6" fill="#0E3226" opacity=".4" transform="rotate(-14 56 68)"/>
+        <ellipse cx="66" cy="46" rx="1.5" ry="2.1" fill="#0E3226" opacity=".3" transform="rotate(-14 66 46)"/>
+        <path d="M60 33c0-12 12-23 28-23 1 14-12 26-28 26z" fill="#F0D190"/>
+        <path d="M61 32c6-7 14-13 22-16" stroke="#14523F" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".45"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1 id="brandName">جرينيا</h1>
+      <p id="brandSub">Greenia · محطة تصدير البطاطا</p>
+    </div>
+  </div>
+  <div class="appbar-side">
+    <span class="pill-demo">نسخة تجريبية</span>
+    <span class="appbar-date" id="todayLabel"></span>
+  </div>
+</header>
+
+<nav class="tabs no-print" id="tabs" aria-label="التنقل">
+  <a href="#/home" data-route="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#/scan" data-route="scan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3"/><path d="M20 8V5h-3"/><path d="M4 16v3h3"/><path d="M20 16v3h-3"/><path d="M3.5 12h17"/></svg>
+    <span>السكان</span>
+  </a>
+  <a href="#/inventory" data-route="inventory">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5"/><path d="M12 13v7"/></svg>
+    <span>الجرد</span>
+  </a>
+  <a href="#/employees" data-route="employees">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M17 11.5a3 3 0 0 0 0-6"/><path d="M18 20c0-2.2-.8-3.9-2-5"/></svg>
+    <span>الموظفين</span>
+  </a>
+  <a href="#/reports" data-route="reports">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12.5" y="8.5" width="3" height="8.5"/><rect x="18" y="5" width="0.1" height="0.1"/></svg>
+    <span>التقارير</span>
+  </a>
+  <a href="#/settings" data-route="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+    <span>الإعدادات</span>
+  </a>
+</nav>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden></div>
+
+<script src="qrcode.min.js"></script>
+<script src="jsbarcode.min.js"></script>
+<script src="html5-qrcode.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
