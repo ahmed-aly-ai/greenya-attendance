@@ -354,7 +354,7 @@
       '<div class="scan-state"><span class="dot"></span><span id="scanStateText">الحقل جاهز — بيستقبل الكود من الماسح في أي وقت</span></div>' +
       '</div>' +
       '<div class="result idle" id="scanResult"><div class="rlabel">جاهز للسكان</div><div class="rname">مرّر الكارت على الماسح</div></div>' +
-      '<div class="section"><div class="section-title"><h3>آخر عمليات النهاردة</h3><span class="hint">' + C.recordsOfDay(state, '__x__', today()).length + '</span></div>' +
+      '<div class="section"><div class="section-title"><h3>آخر عمليات النهاردة</h3><span class="hint">' + countToday(today()) + ' عملية' + '</span></div>' +
       '<div class="panel list" id="scanHistory">' + scanHistoryHtml(ops) + '</div></div>' +
       '<div class="modal" id="camBox" hidden><div class="modal-card" style="max-width:420px">' +
       '<div class="modal-head"><h3>سكان بكاميرا الموبايل</h3><button class="icon-btn" id="camClose">✕</button></div>' +
