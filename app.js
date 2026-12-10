@@ -170,7 +170,7 @@
   }
 
   function stat(kind, label, value) {
-    return '<div class="stat ' + kind + '"><div class="label">' + esc(label) + '</div><div class="value">' + value + '</div></div>';
+    return '<div class="stat ' + kind + '"><div class="label">' + esc(label) + '</div><div class="value" dir="ltr">' + value + '</div></div>';
   }
 
   /* ---------- الجرد اليومي ---------- */
@@ -239,7 +239,7 @@
     html += '<div class="stats" style="margin-top:14px">' +
       stat('present', 'الهدف اليومي', s.target) +
       stat('total', 'جرد النهاردة', s.value) +
-      stat('late', 'الفرق عن الهدف', (s.diff >= 0 ? '+' : '') + s.diff) +
+      stat('late', 'الفرق عن الهدف', (s.diff >= 0 ? '+' : '−') + Math.abs(s.diff)) +
       stat('absent', 'متوسط الشهر', ms.avg) +
       '</div>';
 
@@ -250,7 +250,7 @@
           '<div class="inv-day"><b>' + esc(r.weekday) + '</b><span>' + esc(r.day.slice(5)) + '</span></div>' +
           '<div class="inv-bar">' + bar(r.pct, r.done ? 'ok' : '') + '</div>' +
           '<div class="inv-num" dir="ltr">' + (r.hasData ? r.value : '—') + '</div>' +
-          '<div class="inv-diff">' + (r.hasData ? ((r.diff >= 0 ? '+' : '') + r.diff) : '') + '</div>' +
+          '<div class="inv-diff" dir="ltr">' + (r.hasData ? ((r.diff >= 0 ? '+' : '') + r.diff) : '') + '</div>' +
           '</div>';
       }).join('') + '</div></div>';
     return html;
